@@ -21,6 +21,9 @@ RECIPE = (
 
 
 def main() -> None:
+    # Self-check: the kit gates on one recipe of 1-280 characters.
+    assert 1 <= len(RECIPE) <= 280, f"recipe is {len(RECIPE)} chars, gate is 1-280"
+    assert "\n" not in RECIPE, "entry must be a single line"
     out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(RECIPE, encoding="utf-8")
